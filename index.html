@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ผลงานของฉัน</title>
+<meta name="claude:search" content="หน้าเว็บพอร์ตโฟลิโอภาษาไทยแบบแม่แบบ มีส่วนแนะนำตัว ผลงาน ทักษะ และช่องทางติดต่อ">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<nav><b>ชื่อของคุณ</b><a href="#about">เกี่ยวกับฉัน</a><a href="#work">ผลงาน</a><a href="#contact">ติดต่อ</a></nav>
+<header>
+<h1>สวัสดี ฉันชื่อ [ชื่อของคุณ]</h1>
+<p>[อาชีพหรือสาขาที่เรียน] ที่สนใจด้าน [ความสนใจของคุณ]</p>
+<a class="btn" href="#work">ดูผลงาน</a>
+</header>
+<section id="about">
+<h2>เกี่ยวกับฉัน</h2>
+<p>[เล่าประวัติสั้นๆ 2–3 ประโยค เช่น เรียนหรือทำงานที่ไหน ถนัดอะไร และเป้าหมายคืออะไร]</p>
+<h2>ทักษะ</h2>
+<ul><li>[ทักษะที่ 1]</li><li>[ทักษะที่ 2]</li><li>[ทักษะที่ 3]</li></ul>
+</section>
+<section id="work">
+<h2>ผลงาน</h2>
+<div class="grid">
+<article><div class="img">รูปผลงาน 1</div><div><h3>[ชื่อผลงาน]</h3><p>[ทำอะไร บทบาทของคุณ และผลลัพธ์]</p></div></article>
+<article><div class="img">รูปผลงาน 2</div><div><h3>[ชื่อผลงาน]</h3><p>[ทำอะไร บทบาทของคุณ และผลลัพธ์]</p></div></article>
+<article><div class="img">รูปผลงาน 3</div><div><h3>[ชื่อผลงาน]</h3><p>[ทำอะไร บทบาทของคุณ และผลลัพธ์]</p></div></article>
+</div>
+</section>
+<footer id="contact">
+<h2>ติดต่อฉัน</h2>
+<p>อีเมล: <a href="mailto:you@example.com">you@example.com</a></p>
+</footer>
+</div>
+<script>
+const h=document.querySelector('header');
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--x',e.clientX-r.left+'px');h.style.setProperty('--y',e.clientY-r.top+'px')});
+</script>
+</body>
+</html>
