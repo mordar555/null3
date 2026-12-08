@@ -37,3 +37,15 @@ article:nth-child(2) .img{background:linear-gradient(135deg,#8c1d62,#d9337c)}
 article:nth-child(3) .img{background:linear-gradient(135deg,#075766,#0b8793)}
 footer{border:0;margin:32px 0;padding:32px 28px;border-radius:22px;background:var(--card)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid article{transition:none}}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-toggle{display:none}
+nav a{border-radius:8px;padding:6px 10px;transition:background .2s,color .2s}
+nav a:hover,nav a:focus-visible{background:var(--accent);color:var(--on)}
+nav a:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+@media(max-width:600px){
+  nav{position:relative;flex-wrap:nowrap}
+  .nav-toggle{width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid var(--accent);border-radius:10px;background:var(--card);cursor:pointer}
+  .nav-toggle span{height:2px;width:100%;border-radius:2px;background:var(--fg)}
+  .nav-links{display:none;position:absolute;z-index:2;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:10px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:14px;background:var(--card);box-shadow:0 12px 30px #11103722}
+  .nav-links.is-open{display:flex}
+}

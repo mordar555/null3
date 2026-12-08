@@ -10,9 +10,19 @@
 </head>
 <body>
 <div class="w">
-<nav><b>ชื่อของคุณ</b><a href="#about">เกี่ยวกับฉัน</a><a href="#work">ผลงาน</a><a href="#contact">ติดต่อ</a></nav>
+<nav aria-label="เมนูหลัก">
+<b>ชื่อของคุณ</b>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="เปิดเมนู">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<a href="#about">เกี่ยวกับฉัน</a>
+<a href="#work">ผลงาน</a>
+<a href="#contact">ติดต่อ</a>
+</div>
+</nav>
 <header>
-<h1>สวัสดี ฉันชื่อ [ชื่อของคุณ]</h1>
+<h1>สวัสดี ฉันชื่อ 5555 </h1>
 <p>[อาชีพหรือสาขาที่เรียน] ที่สนใจด้าน [ความสนใจของคุณ]</p>
 <a class="btn" href="#work">ดูผลงาน</a>
 </header>
@@ -38,6 +48,25 @@
 <script>
 const h=document.querySelector('header');
 h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--x',e.clientX-r.left+'px');h.style.setProperty('--y',e.clientY-r.top+'px')});
+const navToggle=document.querySelector('.nav-toggle');
+const navLinks=document.querySelector('.nav-links');
+function closeMenu(){
+  navToggle.setAttribute('aria-expanded','false');
+  navToggle.setAttribute('aria-label','เปิดเมนู');
+  navLinks.classList.remove('is-open');
+}
+navToggle.addEventListener('click',()=>{
+  const isExpanded=navToggle.getAttribute('aria-expanded')==='true';
+  navToggle.setAttribute('aria-expanded',String(!isExpanded));
+  navToggle.setAttribute('aria-label',isExpanded?'เปิดเมนู':'ปิดเมนู');
+  navLinks.classList.toggle('is-open',!isExpanded);
+});
+navLinks.addEventListener('click',e=>{
+  if(e.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeMenu();
+});
 </script>
 </body>
 </html>
